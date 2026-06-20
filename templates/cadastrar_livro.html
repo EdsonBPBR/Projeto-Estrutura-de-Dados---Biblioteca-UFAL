@@ -6,6 +6,7 @@
 {% endblock %}
 
 {% block conteudo_main %}
+
 <section class="cadastro">
     <div class="shadow p-3 mb-5 bg-body-tertiary rounded">
         <h4 style="text-align: center;">Cadastrar Livro</h4>
@@ -47,7 +48,7 @@
             <hr>
             <div class="campo-botao">
                 <button type="submit" class="btn btn-primary botao">Cadastrar</button>
-                <button type="reset" class="btn btn-danger">Cancelar</button>
+                <button type="reset" class="btn btn-danger" data-url="{{ url_for('inicio') }}" onclick="window.location.href=this.dataset.url">Cancelar</button>
             </div>
         </form>
     </div>

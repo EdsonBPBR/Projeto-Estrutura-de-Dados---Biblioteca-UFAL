@@ -1,0 +1,52 @@
+{% extends '_layouts.html' %}
+
+{% block head %}
+<title>Acervo Digital</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_listar_livros.css') }}">
+{% endblock %}
+
+{% block conteudo_main %}
+
+<div style="display: flex; justify-content: space-between; text-align: center;">
+    <h4 class="fs-7">Acervo Digital - Listagem por Ordem Alfabética</h4>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('inicio') }}">Inicio</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Listar Livros</li>
+        </ol>
+    </nav>
+</div>
+<hr>
+
+
+<section class="acervo">
+    {% if livros %}
+        {% for livro in livros %}
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ livro.titulo }}</h5>
+                    <p class="card-text">{{ livro.autor }}</p>
+                </div>
+
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">ISBN: {{ livro.isbn }}</li>
+                    <li class="list-group-item">Ano: {{ livro.ano }}</li>
+                    <li class="list-group-item">Quantidade: {{ livro.quantidade }}</li>
+                    <li class="list-group-item">
+                        Restantes: <strong>{{ livro.disponiveis }}</strong>
+                    </li>
+                </ul>
+
+                <div class="card-body">
+                    {% if livro.disponiveis > 0 %}
+                        <span class="badge text-bg-success">Disponível</span>
+                    {% else %}
+                        <span class="badge text-bg-danger">Indisponível</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+</section>
+
+{% endblock %}

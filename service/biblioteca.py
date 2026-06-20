@@ -29,71 +29,73 @@ class Biblioteca:
     def remover_livro(self, isbn:str):
         livro = self.indice_isbn.buscar(isbn)
         if livro is None:
-            print('\n Livro não encontrado!')
-            return False
+            return False, 'Livro não encontrado!'# tive que coloca ruma variável mensagem
         
         if livro.fila_espera.inicio is not None:
             print('\n Há usuários na fila de espera deste livro')
             print('Quer mesmo remover?', end='')
             resp = input('(s/n): ').strip().lower()
             if resp != 's':
-                print('Remoção cancelada!')
-                return False
+                return False, 'Remoção cancelada!'
             
         self.acervo.remover(isbn)
         self.indice_isbn.remover(isbn)
         self.arvore_titulos.remover(livro.titulo)
         print(f'{livro.titulo} removido do sistema')
-        return True
+        return True, 'Sucesso'
     
     def buscar_por_isbn(self, isbn: str):
         livro = self.indice_isbn.buscar(isbn)
+
         if livro is None:
-            print("\n Nenhum livro encontrado com esse ISBN.")
-        else:
-            print(f"  {livro}")
-            em_espera = livro.fila_espera.tamanho
-            if em_espera:
-                print(f"\n {em_espera} pessoa(s) na fila de espera")
-        return livro
+            return False, None, "Nenhum livro encontrado com esse ISBN."
+
+        em_espera = livro.fila_espera.tamanho
+
+        if em_espera:
+            return True, livro, f"{em_espera} pessoa(s) na fila de espera."
+
+        return True, livro, "Busca realizada com sucesso!"
 
 
     def listar_alfabetico(self) -> None:
         livros = self.arvore_titulos.em_ordem()
         if not livros:
             print("\n Acervo vazio.")
-            return
+            return None
 
-        print(f"'LIVROS EM ORDEM ALFABÉTICA'")
+        return livros
+        # print(f"'LIVROS EM ORDEM ALFABÉTICA'")
 
-        for i, livro in enumerate(livros, 1):
-            s = "DISP" if livro.disponiveis > 0 else "INDIS"
-            titulo = livro.titulo[:37]
-            autor = livro.autor[:21]
-            disp = f"{livro.disponiveis}/{livro.quantidade}"
-            print(f"  {i:<4} {s:<3} {titulo:<38} {autor:<22} {livro.ano:<6} {disp}")
+        # for i, livro in enumerate(livros, 1):
+        #     s = "DISP" if livro.disponiveis > 0 else "INDIS"
+        #     titulo = livro.titulo[:37]
+        #     autor = livro.autor[:21]
+        #     disp = f"{livro.disponiveis}/{livro.quantidade}"
+        #     print(f"  {i:<4} {s:<3} {titulo:<38} {autor:<22} {livro.ano:<6} {disp}")
 
 
     def realizar_emprestimo(self, isbn: str, usuario: str):
         livro = self.indice_isbn.buscar(isbn)
         if livro is None:
-            print("\n Livro não encontrado.")
-            return False
+            # print("\n Livro não encontrado.")
+            return False, "Livro não encontrado."
 
         if livro.disponiveis > 0:
             livro.disponiveis -= 1
             op = Operacao(isbn, livro.titulo, usuario)
             self.historico.empilhar(op)
-            print(f"\n Empréstimo realizado!")
-            print(f"      '{livro.titulo}' → {usuario}")
-            print(f"      Exemplares restantes: {livro.disponiveis}/{livro.quantidade}")
-            return True
+            # print(f"\n Empréstimo realizado!")
+            # print(f"      '{livro.titulo}' → {usuario}")
+            # print(f"      Exemplares restantes: {livro.disponiveis}/{livro.quantidade}")
+            return True, f"Empréstimo realizado! Exemplares restantes: {livro.disponiveis}/{livro.quantidade}"
+        
         else:
             livro.fila_espera.enfileirar(usuario)
             pos = livro.fila_espera.tamanho
-            print(f"\n Sem exemplares disponíveis.")
-            print(f"      {usuario} entrou na fila de espera. Posição: {pos}º")
-            return False
+            # print(f"\n Sem exemplares disponíveis.")
+            # print(f"      {usuario} entrou na fila de espera. Posição: {pos}º")
+            return False, f"Sem exemplares disponíveis. {usuario} entrou na fila de espera. Posição: {pos}º"
 
 
     def realizar_devolucao(self, isbn: str):

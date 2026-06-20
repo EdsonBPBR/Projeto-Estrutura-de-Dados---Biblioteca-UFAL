@@ -2,6 +2,7 @@
 
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style_inicio.css') }}">
+<title>Inicio</title>
 {% endblock %}
 
 {% block conteudo_main %}
@@ -16,22 +17,7 @@
     </div>
 
     <div class="row g-4 justify-content-center">
-
-        <div class="col-12 col-md-6 col-lg-4">
-            <a href="#" class="card-opcao text-decoration-none">
-                <div class="card h-100 shadow-sm card-menu">
-                    <div class="card-body text-center">
-                        <i class="bi bi-book icone-card"></i>
-                        <h5 class="card-title mt-3">Acervo Digital</h5>
-                        <p class="card-text">
-                            Consulte os livros disponíveis na biblioteca.
-                        </p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6 col-lg-3">
             <a href="{{ url_for('cadastrar_livro') }}" class="card-opcao text-decoration-none">
                 <div class="card h-100 shadow-sm card-menu">
                     <div class="card-body text-center">
@@ -45,62 +31,119 @@
             </a>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4">
-            <a href="#" class="card-opcao text-decoration-none">
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <a href="{{ url_for('remover_livro') }}" class="card-opcao text-decoration-none">
                 <div class="card h-100 shadow-sm card-menu">
                     <div class="card-body text-center">
-                        <i class="bi bi-arrow-left-right icone-card"></i>
-                        <h5 class="card-title mt-3">Empréstimos</h5>
+                        <i class="bi bi-trash icone-card"></i>
+                        <h5 class="card-title mt-3">Remover Livro</h5>
                         <p class="card-text">
-                            Gerencie empréstimos e devoluções de livros.
+                            Remova um livro por meio do ISBN
                         </p>
                     </div>
                 </div>
             </a>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4">
-            <a href="#" class="card-opcao text-decoration-none">
+        <div class="col-12 col-md-6 col-lg-3">
+            <a href="{{ url_for('buscar_livro') }}" class="card-opcao text-decoration-none">
                 <div class="card h-100 shadow-sm card-menu">
                     <div class="card-body text-center">
-                        <i class="bi bi-people icone-card"></i>
-                        <h5 class="card-title mt-3">Usuários</h5>
+                        <i class="bi bi-search icone-card"></i>
+                        <h5 class="card-title mt-3">Buscar Livro ISBN</h5>
                         <p class="card-text">
-                            Consulte e gerencie usuários cadastrados.
+                            Consultar livro utilizando ISBN
                         </p>
                     </div>
                 </div>
             </a>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4">
-            <a href="#" class="card-opcao text-decoration-none">
+        <div class="col-12 col-md-6 col-lg-3">
+            <a href="{{ url_for('listar_livros') }}" class="card-opcao text-decoration-none">
                 <div class="card h-100 shadow-sm card-menu">
                     <div class="card-body text-center">
-                        <i class="bi bi-bell icone-card"></i>
-                        <h5 class="card-title mt-3">Notificações</h5>
+                        <i class="bi bi-card-checklist icone-card"></i>
+                        <h5 class="card-title mt-3">Listar Livros</h5>
                         <p class="card-text">
-                            Acompanhe avisos e notificações do sistema.
+                            Listar todos os livros por ordem alfabética
                         </p>
                     </div>
                 </div>
             </a>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4">
-            <a href="#" class="card-opcao text-decoration-none">
+        <div class="col-12 col-md-6 col-lg-3">
+            <a href="{{ url_for('emprestimo') }}" class="card-opcao text-decoration-none">
                 <div class="card h-100 shadow-sm card-menu">
                     <div class="card-body text-center">
-                        <i class="bi bi-person-circle icone-card"></i>
-                        <h5 class="card-title mt-3">Perfil</h5>
+                        <i class="bi bi-box-arrow-up-right icone-card"></i>
+                        <h5 class="card-title mt-3">Realizar Emprestimo</h5>
                         <p class="card-text">
-                            Visualize e edite suas informações de perfil.
+                            Realize emprestimos de livros
                         </p>
                     </div>
                 </div>
             </a>
         </div>
 
+        <div class="col-12 col-md-6 col-lg-3">
+            <a href="{{ url_for('devolucao') }}" class="card-opcao text-decoration-none">
+                <div class="card h-100 shadow-sm card-menu">
+                    <div class="card-body text-center">
+                        <i class="bi bi-box-arrow-in-down-left icone-card"></i>
+                        <h5 class="card-title mt-3">Devolução</h5>
+                        <p class="card-text">
+                            Realize a devolução de livros
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <a href="#" class="card-opcao text-decoration-none">
+                <div class="card h-100 shadow-sm card-menu">
+                    <div class="card-body text-center">
+                        <i class="bi bi-hourglass-split icone-card"></i>
+                        <h5 class="card-title mt-3">Fila de Espera</h5>
+                        <p class="card-text">
+                            Visualize a fila de espera de um livro
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <a href="#" class="card-opcao text-decoration-none">
+                <div class="card h-100 shadow-sm card-menu">
+                    <div class="card-body text-center">
+                        <i class="bi bi-eraser icone-card"></i>
+                        <h5 class="card-title mt-3">Desfazer Emprestimo</h5>
+                        <p class="card-text">
+                            Desfaça o último emprestimo realizado
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <a href="#" class="card-opcao text-decoration-none">
+                <div class="card h-100 shadow-sm card-menu">
+                    <div class="card-body text-center">
+                        <i class="bi bi-bar-chart icone-card"></i>
+                        <h5 class="card-title mt-3">Relatório</h5>
+                        <p class="card-text">
+                            Gerar relatório fin
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
     </div>
 
 </section>

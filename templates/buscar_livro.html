@@ -1,0 +1,81 @@
+{% extends '_layouts.html' %}
+
+{% block head %}
+<title>Buscar Livro</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_emprestimo_livro.css') }}">
+{% endblock %}
+
+{% block conteudo_main %}
+
+<div style="display: flex; justify-content: space-between; text-align: center;">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('inicio') }}">Voltar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Buscar Livro ISBN</li>
+        </ol>
+    </nav>
+</div>
+<hr>
+<section>
+    <div class="shadow p-3 mb-5 bg-body-tertiary rounded">
+        <h4 style="text-align: center;">Buscar Livro</h4>
+        <form method="POST">
+
+            <div class="mb-1">
+                <label for="isbn" class="form-label">ISBN</label>
+                <input type="text" name="isbn" class="form-control" id="isbn"
+                    required>
+            </div>
+
+            <div id="autor" class="form-text">Informe o ISBN e confirme para buscar livro. <a target="_blank"
+                        href="https://pergamum.ufal.br/">Dúvidas? Acesse o relatório</a></div>
+            <hr>
+            <div class="campo-botao">
+                <button type="submit" class="btn btn-primary botao"><i class="bi bi-search"></i> Buscar</button>
+            </div>
+        </form>
+    </div>
+    <div class="caracteristica-livro">
+        <p class="badge-principal">Características Livro</p>
+        <div>
+            <div>
+                <label for="autor" class="form-label">Titulo: </label>
+                <input class="form-control" type="text" value="{{ livro.titulo }}" id="autor"
+                    aria-label="Disabled input example" disabled readonly>
+            </div>
+
+            <div>
+                <label for="area" class="form-label">Autor: </label>
+                <input class="form-control" type="text" value="{{ livro.autor }}" id="area"
+                    aria-label="Disabled input example" disabled readonly>
+            </div>
+
+            <div>
+                <label for="bibliotecas" class="form-label">Ano: </label>
+                <input class="form-control" type="text" value="{{ livro.ano }}" id="bibliotecas"
+                    aria-label="Disabled input example" disabled readonly>
+            </div>
+
+            <div>
+                <label for="quantidade" class="form-label">Disponiveis: </label>
+                <input class="form-control" type="text" value="{{ livro.disponiveis }}" id="quantidade"
+                    aria-label="Disabled input example" disabled readonly>
+            </div>
+
+            <div>
+                <label for="quantidade" class="form-label">Quantidade: </label>
+                <input class="form-control" type="text" value="{{ livro.quantidade }}" id="quantidade"
+                    aria-label="Disabled input example" disabled readonly>
+            </div>
+
+            {% if livro %}
+                {% if livro.disponiveis > 0 %}
+                    <span class="badge rounded-pill text-bg-success">Disponível</span>
+                {% else %}
+                    <span class="badge rounded-pill text-bg-danger">Indisponível</span>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

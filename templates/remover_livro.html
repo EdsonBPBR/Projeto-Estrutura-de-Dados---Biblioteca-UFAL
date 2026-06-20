@@ -1,0 +1,30 @@
+{% extends '_layouts.html' %}
+
+{% block head %}
+<title>Remover Livro</title>
+<link rel="stylesheet" href="../.././static/css/style_cadastro.css">
+{% endblock %}
+
+{% block conteudo_main %}
+<section class="cadastro">
+    <div class="shadow p-3 mb-5 bg-body-tertiary rounded">
+        <h4 style="text-align: center;">Remover Livro</h4>
+        <form method="POST">
+
+            <div class="mb-1">
+                <label for="isbn" class="form-label">ISBN</label>
+                <input type="text" name="isbn" class="form-control" id="isbn"
+                    required>
+            </div>
+
+            <div id="autor" class="form-text">Informe o ISBN e confirme para remover livros. <a target="_blank"
+                        href="https://pergamum.ufal.br/">Dúvidas? Acesse o relatório</a></div>
+            <hr>
+            <div class="campo-botao">
+                <button type="submit" class="btn btn-primary botao">Remover</button>
+                <button type="reset" class="btn btn-danger" data-url="{{ url_for('inicio') }}" onclick="window.location.href=this.dataset.url">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
