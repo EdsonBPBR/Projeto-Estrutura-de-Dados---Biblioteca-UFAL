@@ -1,0 +1,108 @@
+{% extends '_layouts.html' %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_inicio.css') }}">
+{% endblock %}
+
+{% block conteudo_main %}
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="titulo-inicio">Biblioteca Virtual</h1>
+        <p class="subtitulo-inicio">
+            Escolha uma das opções abaixo para navegar pelo sistema.
+        </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <a href="#" class="card-opcao text-decoration-none">
+                <div class="card h-100 shadow-sm card-menu">
+                    <div class="card-body text-center">
+                        <i class="bi bi-book icone-card"></i>
+                        <h5 class="card-title mt-3">Acervo Digital</h5>
+                        <p class="card-text">
+                            Consulte os livros disponíveis na biblioteca.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <a href="{{ url_for('cadastrar_livro') }}" class="card-opcao text-decoration-none">
+                <div class="card h-100 shadow-sm card-menu">
+                    <div class="card-body text-center">
+                        <i class="bi bi-journal-plus icone-card"></i>
+                        <h5 class="card-title mt-3">Cadastrar Livro</h5>
+                        <p class="card-text">
+                            Adicione novos livros ao acervo da biblioteca.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <a href="#" class="card-opcao text-decoration-none">
+                <div class="card h-100 shadow-sm card-menu">
+                    <div class="card-body text-center">
+                        <i class="bi bi-arrow-left-right icone-card"></i>
+                        <h5 class="card-title mt-3">Empréstimos</h5>
+                        <p class="card-text">
+                            Gerencie empréstimos e devoluções de livros.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <a href="#" class="card-opcao text-decoration-none">
+                <div class="card h-100 shadow-sm card-menu">
+                    <div class="card-body text-center">
+                        <i class="bi bi-people icone-card"></i>
+                        <h5 class="card-title mt-3">Usuários</h5>
+                        <p class="card-text">
+                            Consulte e gerencie usuários cadastrados.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <a href="#" class="card-opcao text-decoration-none">
+                <div class="card h-100 shadow-sm card-menu">
+                    <div class="card-body text-center">
+                        <i class="bi bi-bell icone-card"></i>
+                        <h5 class="card-title mt-3">Notificações</h5>
+                        <p class="card-text">
+                            Acompanhe avisos e notificações do sistema.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <a href="#" class="card-opcao text-decoration-none">
+                <div class="card h-100 shadow-sm card-menu">
+                    <div class="card-body text-center">
+                        <i class="bi bi-person-circle icone-card"></i>
+                        <h5 class="card-title mt-3">Perfil</h5>
+                        <p class="card-text">
+                            Visualize e edite suas informações de perfil.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
