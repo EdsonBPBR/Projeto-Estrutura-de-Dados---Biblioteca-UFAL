@@ -102,34 +102,34 @@ class Biblioteca:
 
         livro = self.indice_isbn.buscar(isbn)
         if livro is None:
-            print("\n Livro não encontrado.")
-            return False
+            # print("\n Livro não encontrado.")
+            return False, "Livro não encontrado"
 
         if livro.disponiveis >= livro.quantidade:
-            print("\n Todos os exemplares já estão disponíveis.")
-            return False
+            # print("\n Todos os exemplares já estão disponíveis.")
+            return False, "Todos os exemplares já estão disponíveis."
 
         livro.disponiveis += 1
-        print(f"\n Devolução de '{livro.titulo}' registrada.")
+        # print(f"\n Devolução de '{livro.titulo}' registrada.")
 
         if livro.fila_espera.inicio is not None:
             proximo = livro.fila_espera.desenfileirar()
             livro.disponiveis -= 1
             op = Operacao(isbn, livro.titulo, proximo)
             self.historico.empilhar(op)
-            print(f"Exemplar emprestado automaticamente para {proximo} (1º da fila).")
+            # print(f"Exemplar emprestado automaticamente para {proximo} (1º da fila).")
+            return True, f"Exemplar emprestado automaticamente para {proximo} (1º da fila)."
 
-        return True
+        return True, f"Devolução de '{livro.titulo}' registrada."
 
 
     def ver_fila_espera(self, isbn: str):
         livro = self.indice_isbn.buscar(isbn)
-        if livro is None:
-            print("\n Livro não encontrado.")
-            return
-        print(f"\n  Fila de espera — '{livro.titulo}':")
-        livro.fila_espera.mostrar()
 
+        if livro is None:
+            return False, None, None, "Livro não encontrado."
+
+        return True, livro, livro.fila_espera, "Fila consultada com sucesso."
 
     def desfazer_emprestimo(self) -> bool:
 
@@ -154,7 +154,6 @@ class Biblioteca:
     def ver_historico(self) -> None:
         print(f"\n  Histórico de empréstimos ({self.historico.tamanho} registro(s)):")
         self.historico.mostrar()
-
 
 
     def gerar_relatorio(self) -> None:

@@ -25,11 +25,9 @@ def cadastrar_livro():
         autor = request.form.get('autor')
         ano = request.form.get('ano')
         quantidade = request.form.get('quantidade')
-        # perguntar aos homens porque tiram o atributo quantidade
         
         if bib.cadastrar_livro(isbn, titulo, autor, ano, quantidade):
             flash("Livro cadastrado com sucesso!", "success")
-
         else:
             flash("Livro já cadastrado", "danger")
 
@@ -92,11 +90,82 @@ def emprestimo():
 
 @app.route('/biblioteca/movimentacoes/devolucao', methods = ['GET','POST'])
 def devolucao():
-    # devolucao, mensagem = None, None
+    devolucao, mensagem = None, None
+
+    if request.method == 'POST':
+        isbn = request.form.get('isbn')
+        
+        devolucao, mensagem = bib.realizar_devolucao(isbn)
+        if devolucao:
+            flash(f"{mensagem}", "success")
+        else:
+            flash(f"{mensagem}", "danger")
+
+    return render_template('devolucao.html')
+
+@app.route('/biblioteca/movimentacoes/fila_espera', methods=['GET', 'POST'])
+def fila_espera():
+    livro = None
+    fila = None
 
     if request.method == 'POST':
         isbn = request.form.get('isbn')
 
-        print(isbn)
+        if not isbn:
+            flash('Informe o ISBN para consultar a fila.', 'warning')
+        else:
+            sucesso, livro, fila, mensagem = bib.ver_fila_espera(isbn)
 
-    return render_template('devolucao.html')
+            if sucesso:
+                if fila.tamanho > 0:
+                    flash(mensagem, 'success')
+                else:
+                    flash('Este livro não possui pessoas na fila de espera.', 'info')
+            else:
+                flash(mensagem, 'danger')
+
+    return render_template(
+        'fila_espera.html',
+        livro=livro,
+        fila=fila
+    )
+
+@app.route('/biblioteca/movimentacoes/desfazer_ultimo_emprestimo', methods = ['POST'])
+def desfazer_ultimo_emprestimo():
+    desfeito = bib.desfazer_emprestimo()
+
+    if desfeito:
+        flash('Último empréstimo desfeito com sucesso.', 'success')
+    else:
+        flash('Nenhum empréstimo encontrado no histórico para desfazer.', 'warning')
+
+    return redirect(url_for('inicio'))
+
+@app.route('/biblioteca/relatorio')
+def relatorio():
+    livros = bib.acervo.listar_todos()
+
+    total_titulos = 0
+    total_exemplares = 0
+    total_disponiveis = 0
+    total_espera = 0
+
+    for livro in livros:
+        total_titulos += 1
+        total_exemplares += livro.quantidade
+        total_disponiveis += livro.disponiveis
+        total_espera += livro.fila_espera.tamanho
+
+    total_emprestados = total_exemplares - total_disponiveis
+    total_historico = bib.historico.tamanho
+
+    return render_template(
+        'relatorio.html',
+        livros=livros,
+        total_titulos=total_titulos,
+        total_exemplares=total_exemplares,
+        total_disponiveis=total_disponiveis,
+        total_emprestados=total_emprestados,
+        total_espera=total_espera,
+        total_historico=total_historico
+    )

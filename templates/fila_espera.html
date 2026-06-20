@@ -1,0 +1,78 @@
+{% extends '_layouts.html' %}
+
+{% block head %}
+<title>Fila de Espera</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_emprestimo_livro.css') }}">
+{% endblock %}
+
+{% block conteudo_main %}
+
+<div style="display: flex; justify-content: space-between; text-align: center;">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('inicio') }}">Voltar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Buscar Livro ISBN</li>
+        </ol>
+    </nav>
+</div>
+<hr>
+<section>
+    <div class="shadow p-3 mb-5 bg-body-tertiary rounded">
+        <h4 style="text-align: center;">Consultar Fila</h4>
+        <form method="POST">
+
+            <div class="mb-1">
+                <label for="isbn" class="form-label">ISBN</label>
+                <input type="text" name="isbn" class="form-control" id="isbn"
+                    required>
+            </div>
+
+            <div id="autor" class="form-text">Informe o ISBN e confirme para consultar a fila. <a target="_blank"
+                        href="https://pergamum.ufal.br/">Dúvidas? Acesse o relatório</a></div>
+            <hr>
+            <div class="campo-botao">
+                <button type="submit" class="btn btn-primary botao"><i class="bi bi-search"></i> Consultar</button>
+            </div>
+        </form>
+    </div>
+    <div class="caracteristica-livro">
+        {% if livro %}
+            <p class="badge-principal">
+                Fila de espera do Livro
+            </p>
+
+
+            {% if fila and fila.tamanho > 0 %}
+                {% macro renderizar_fila(no, posicao) %}
+                    {% if no %}
+                        <tr>
+                            <td>{{ posicao }}º</td>
+                            <td>{{ no.usuario }}</td>
+                        </tr>
+
+                        {{ renderizar_fila(no.prox, posicao + 1) }}
+                    {% endif %}
+                {% endmacro %}
+
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Posição</th>
+                            <th scope="col">Usuário</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {{ renderizar_fila(fila.inicio, 1) }}
+                    </tbody>
+                </table>
+
+            {% else %}
+                <div class="alert alert-info">
+                    Este livro não possui pessoas na fila de espera.
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

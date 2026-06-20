@@ -1,0 +1,138 @@
+{% extends '_layouts.html' %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_relatorio.css') }}">
+{% endblock %}
+
+{% block conteudo_main %}
+
+<section class="container py-4 relatorio">
+
+    <div class="shadow p-4 mb-4 bg-body-tertiary rounded">
+        <h3 class="titulo-relatorio">
+            <i class="bi bi-clipboard-data"></i> Relatório Geral do Acervo
+        </h3>
+        <p class="subtitulo-relatorio">
+            Resumo geral dos títulos cadastrados, exemplares disponíveis, empréstimos e filas de espera.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card card-indicador">
+                <div class="card-body text-center">
+                    <i class="bi bi-book icone-indicador"></i>
+                    <h6>Títulos cadastrados</h6>
+                    <h3>{{ total_titulos }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card card-indicador">
+                <div class="card-body text-center">
+                    <i class="bi bi-collection icone-indicador"></i>
+                    <h6>Total de exemplares</h6>
+                    <h3>{{ total_exemplares }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card card-indicador">
+                <div class="card-body text-center">
+                    <i class="bi bi-check-circle icone-indicador"></i>
+                    <h6>Disponíveis</h6>
+                    <h3>{{ total_disponiveis }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card card-indicador">
+                <div class="card-body text-center">
+                    <i class="bi bi-arrow-left-right icone-indicador"></i>
+                    <h6>Emprestados</h6>
+                    <h3>{{ total_emprestados }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card card-indicador">
+                <div class="card-body text-center">
+                    <i class="bi bi-hourglass-split icone-indicador"></i>
+                    <h6>Usuários em espera</h6>
+                    <h3>{{ total_espera }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card card-indicador">
+                <div class="card-body text-center">
+                    <i class="bi bi-clock-history icone-indicador"></i>
+                    <h6>Registros no histórico</h6>
+                    <h3>{{ total_historico }}</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="shadow p-3 mb-5 bg-body-tertiary rounded">
+        <h5 class="mb-3">Detalhamento por livro</h5>
+
+        {% if total_titulos > 0 %}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>Ano</th>
+                            <th>Disponibilidade</th>
+                            <th>Fila</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for livro in livros %}
+                            <tr>
+                                <td>{{ livro.titulo }}</td>
+                                <td>{{ livro.autor }}</td>
+                                <td>{{ livro.ano }}</td>
+                                <td>{{ livro.disponiveis }}/{{ livro.quantidade }}</td>
+                                <td>
+                                    {% if livro.fila_espera.tamanho > 0 %}
+                                        <span class="badge text-bg-warning">
+                                            {{ livro.fila_espera.tamanho }}
+                                        </span>
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if livro.disponiveis > 0 %}
+                                        <span class="badge text-bg-success">Disponível</span>
+                                    {% else %}
+                                        <span class="badge text-bg-danger">Indisponível</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                Nenhum livro cadastrado no acervo.
+            </div>
+        {% endif %}
+    </div>
+
+</section>
+
+{% endblock %}

@@ -14,7 +14,7 @@
 
             <div class="mb-1">
                 <label for="isbn" class="form-label">ISBN</label>
-                <input type="text" name="isbn" class="form-control" id="isbn"
+                <input type="text" name="isbn" class="form-control" id="isbn" value="{{ isbn }}"
                     required>
             </div>
 
@@ -36,11 +36,6 @@
             <div class="mb-1">
                 <label for="quantidade" class="form-label">Quantidade</label>
                 <input type="number" name="quantidade" class="form-control" id="quantidade" min="1" required>
-            </div>
-
-            <div class="mb-1">
-                <label for="disponiveis" class="form-label">Disponiveis</label>
-                <input type="number" name="disponiveis" class="form-control" id="disponiveis" required>
             </div>
 
             <div id="autor" class="form-text">Dúvidas quanto ao cadastro? Acesse: <a target="_blank"
